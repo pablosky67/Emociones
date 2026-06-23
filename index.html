@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Refugio de Tutuguita 🐢✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght=600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            /* Fondo verde cálido, orgánico y relajante */
+            background: radial-gradient(circle at center, #425c44 0%, #243326 100%);
+            font-family: 'Share Tech Mono', monospace;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }
+
+        /* Reproductor Sutil adaptado a la naturaleza */
+        .reproductor-mini {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(165, 214, 167, 0.3);
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: #c8e6c9;
+        }
+
+        .reproductor-mini a {
+            color: #fff59d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Contenedor Principal con tonos arena y verde musgo */
+        .panel-universo {
+            background: rgba(250, 247, 237, 0.95); /* Tono crema cálido y limpio */
+            border: 3px solid #81c784;
+            border-radius: 24px;
+            padding: 25px;
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* Título Cálido */
+        h1 {
+            font-size: 1.3rem;
+            color: #2e7d32;
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        /* Escena Central estilo terrario o jardín */
+        .escena-pancarta {
+            background: #e8f5e9;
+            border: 2px dashed #66bb6a;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Estado de ánimo visual */
+        .mood-emoji {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        /* Letrero de la tortuga (simula papel craft suave) */
+        .pancarta-texto {
+            background: #ffffff;
+            color: #1e4620;
+            border-radius: 12px;
+            padding: 15px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.6rem;
+            line-height: 1.3;
+            width: 95%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-left: 6px solid #4caf50;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        .avatar-tutuguita {
+            font-size: 3.8rem;
+            margin-top: 15px;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+            animation: flotar 3s infinite ease-in-out;
+        }
+
+        /* Grid de 6 Botones Mate */
+        .grid-animos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .btn-animo {
+            background: #ffffff;
+            color: #2e7d32;
+            border: 1px solid #a5d6a7;
+            border-radius: 12px;
+            padding: 11px 5px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .btn-animo:hover {
+            border-color: #4caf50;
+            background: #f1f8e9;
+        }
+
+        .btn-animo.activo {
+            background: #4caf50;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+            border-color: #4caf50;
+        }
+
+        /* Botón de Abrazo Orgánico */
+        .btn-especial {
+            background: #388e3c;
+            border: none;
+            color: #fff;
+            border-radius: 30px;
+            padding: 12px 20px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.85rem;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(56, 142, 60, 0.2);
+        }
+
+        .btn-especial:hover {
+            background: #2e7d32;
+            transform: translateY(-2px);
+        }
+
+        /* Elementos Flotantes de la animación */
+        .elemento-flotante {
+            position: fixed;
+            font-size: 22px;
+            pointer-events: none;
+            animation: volarElemento 1.5s linear forwards;
+            z-index: 999;
+        }
+
+        /* Animaciones */
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-5px) rotate(2deg); }
+        }
+
+        .cambio-efecto {
+            animation: pop 0.3s ease-out;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes volarElemento {
+            0% { transform: translateY(100vh) translateX(0) scale(0); opacity: 1; }
+            100% { transform: translateY(-10vh) translateX(var(--md-x)) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sintonía con el nuevo temazo de Pablorico -->
+    <div class="reproductor-mini">
+        <span>🎧 Sonando en el refugio:</span>
+        <a href="https://open.spotify.com/intl-es/track/3LhzpGb6rDucesmLFx3d7C?si=33e8439b80644e39" target="_blank">Pablorico - Te juro que te amo 🎵</a>
+    </div>
+
+    <div class="panel-universo">
+        <h1>Refugio de Tutuguita 🐢💚</h1>
+
+        <div class="escena-pancarta">
+            <div id="mood-icon" class="mood-emoji">🌿</div>
+            
+            <div id="letrero" class="pancarta-texto">
+                Hola, mi Tutuguita. Te juro que te amo... Selecciona cómo te sientes hoy para ver tu mensajito diario. 💚
+            </div>
+            
+            <div class="avatar-tutuguita">🐢</div>
+        </div>
+
+        <!-- Menú de 6 opciones -->
+        <div class="grid-animos">
+            <button class="btn-animo" onclick="cambiarHumor('feliz', '✨', this)">😊 Feliz</button>
+            <button class="btn-animo" onclick="cambiarHumor('cansada', '💤', this)">😴 Cansada</button>
+            <button class="btn-animo" onclick="cambiarHumor('extraño', '🌿', this)">🥺 Te Extraño</button>
+            <button class="btn-animo" onclick="cambiarHumor('nerviosa', '💪', this)">📝 Nerviosa</button>
+            <button class="btn-animo" onclick="cambiarHumor('triste', '🩹', this)">🍀 Triste/Mal</button>
+            <button class="btn-animo" onclick="cambiarHumor('hambre', '🍕', this)">🍔 Con Hambre</button>
+        </div>
+
+        <!-- Botón interactivo de soporte -->
+        <button class="btn-especial" onclick="soltarElementos()">💚 Un abrazo de caparazón</button>
+    </div>
+
+    <script>
+        const mensajes = {
+            feliz: "¡Verte feliz hace que todo mi día valga la pena por completo Mi Tutuguita, Quédate con esa vibra tan bonita hoy y siempre, te amo muchísimo. 💚",
+            cansada: "Sé que diste tu cien por ciento hoy. Anda, estírate un poquito y descansa, que aquí te espera un espacio seguro para relajarte. 😴✨",
+            extraño: "¡Yo también te extraño a cada segundo! Recuerda que aunque no estemos juntos en este instante, te llevo conmigo a donde vaya. 🌿🐢",
+            nerviosa: "¡Oye, respira profundo! Eres súper inteligente, capaz y dedicada. Confío en ti al mil por ciento y sé que te va a ir increíble. 💪✨",
+            triste: "Siento mucho que las cosas se sientan pesadas justo ahora. No olvides que estoy aquí para escucharte, cuidarte y recordarte lo mucho que vales, Te amo mucho Mi Niña 💚",
+            hambre: "¡Alerta de Tutuguita con el tanque vacío! 🚨 Ya nos toca escaparnos pronto por un buffet de sushi, hamburguesas o una pizza de Little Caesars. Yo Pago añañe ti 🍣🍔"
+        };
+
+        function cambiarHumor(tipo, emoji, boton) {
+            const letrero = document.getElementById('letrero');
+            const moodIcon = document.getElementById('mood-icon');
+            
+            letrero.classList.remove('cambio-efecto');
+            moodIcon.classList.remove('cambio-efecto');
+            void letrero.offsetWidth; 
+            
+            letrero.innerText = mensajes[tipo];
+            moodIcon.innerText = emoji;
+            
+            letrero.classList.add('cambio-efecto');
+            moodIcon.classList.add('cambio-efecto');
+
+            document.querySelectorAll('.btn-animo').forEach(btn => btn.classList.remove('activo'));
+            boton.classList.add('activo');
+        }
+
+        // Animación temática adaptada: Tréboles, corazones verdes y tortuguitas
+        function soltarElementos() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const elemento = document.createElement('div');
+                    elemento.classList.add('elemento-flotante');
+                    elemento.innerText = ['💚', '🍀', '🐢', '✨'][Math.floor(Math.random() * 4)];
+                    elemento.style.left = Math.random() * 100 + 'vw';
+                    elemento.style.setProperty('--md-x', (Math.random() * 200 - 100) + 'px');
+                    document.body.appendChild(elemento);
+                    
+                    setTimeout(() => elemento.remove(), 1500);
+                }, i * 80);
+            }
+        }
+    </script>
+</body>
+</html>
